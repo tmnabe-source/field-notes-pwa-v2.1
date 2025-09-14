@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Field Notes — v2.1 proto</title>
+<meta name=theme-color content="#0b1020">
+<link rel=manifest href=./manifest.webmanifest>
+<link rel=icon href=data:,>
+<link rel=stylesheet href=./styles.css>
+<header><h1>Field Notes — v2.1</h1><div class=small>Camera • EXIF • GPS • Multi-images • CSV/JSON • PWA</div></header>
+<main class="grid grid-2">
+<section class=card><div class=toolbar>
+<button id=btnCamera>Open camera (full screen)</button>
+<label class=small><input type=checkbox id=cbxUseFile> use input file (EXIF-friendly)</label>
+<input type=file id=fileInput accept="image/*" capture=environment hidden multiple></div>
+<video id=video playsinline></video><canvas id=canvas hidden></canvas><div class=small id=status></div>
+<div class=toolbar><button id=btnSnap disabled>Snap</button><button id=btnNewRecord>New Record</button><button id=btnClear>Clear All</button></div>
+<div class=kv><div>Project</div><input id=project placeholder="Project name"><div>Tags</div><input id=tags placeholder="comma,separated"><div>Note</div><input id=note placeholder="short note"></div>
+</section>
+<section class=card><div class=toolbar>
+<input id=search placeholder="Filter: id, tags, note" style="flex:1"><button id=btnExportCSV>Export CSV</button><button id=btnExportJSON>Export JSON</button><button id=btnSaveFolder>Save Folder</button><button id=btnShare>Share Project</button><button id=btnZip>Export ZIP</button></div>
+<div class=gallery id=gallery></div></section></main>
+<div class=modal id=modal><img id=modalImg alt=preview><div class=actions><button id=prev>◀</button><button id=next>▶</button><button id=download>⬇</button><button id=del>🗑</button><button id=close>✕</button></div></div>
+<script type=module src=./app.js></script>
